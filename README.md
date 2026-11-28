@@ -28,6 +28,39 @@ Vous devez obtenir comme la vidéo sur Moodle.
 
 **Faire de nombreux commits pour chaque étape**
 
+```css
+/**
+* Lightbox
+*/
+
+img[data-full-img] {
+  cursor: pointer;
+}
+
+#lightbox {
+}
+#lightbox[open] {
+  animation: ________ 600ms;
+}
+@keyframes ________ {
+  from {
+    transform: scale(0.1);
+  }
+}
+
+dialog#lightbox::backdrop {
+  animation: _______ 3s;
+}
+@keyframes ________ {
+  from {
+    opacity: 0;
+  }
+}
+
+#lightbox img {
+}
+```
+
 # Code JS
 
 Pour montrer le dialogue, utiliser la méthode [showModal](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal) et fait qu'un click sur lui le ferme ([close](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close)).
@@ -35,3 +68,19 @@ Pour montrer le dialogue, utiliser la méthode [showModal](https://developer.moz
 Faire qu'un clic sur une miniature ouvre l'image correspondante (attribut `data-full-img`). Lire le "data attribute" par la propriété [dataset](https://developer.mozilla.org/fr/docs/Web/API/HTMLElement/dataset)
 
 **Faire de nombreux commits pour chaque étape**
+
+```js
+// *** LIGHTBOX ***
+
+const __________ = document.querySelector("#lightbox");
+
+const __________ = document.querySelector("#lightbox img");
+
+__________?.addEventListener("click", () => ________.close());
+
+document.body.addEventListener("click", (evt) => {
+  if (!evt.target.matches("[data-full-img]")) return;
+  ___________.src = evt.target.dataset.fullImg;
+  ___________.showModal();
+});
+```
